@@ -1,0 +1,20 @@
+[project]
+name = "bug-repro-agent"
+version = "0.1.0"
+description = "Reproduce customer bug reports in a real browser with Playwright and draft the bug report."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["playwright>=1.45"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+bugrepro = "bugrepro.cli:main"
+
+[tool.setuptools]
+packages = ["bugrepro"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
