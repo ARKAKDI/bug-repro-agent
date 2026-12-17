@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Pinecone Supply</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header><h1>Pinecone Supply</h1><span class="tag">demo shop with seeded bugs</span></header>
+  <main>
+    <section>
+      <h2>Products</h2>
+      <ul id="products" data-testid="product-list"></ul>
+    </section>
+    <section>
+      <h2>Cart</h2>
+      <p id="empty" data-testid="cart-empty" hidden>Your cart is empty.</p>
+      <table id="cart" data-testid="cart">
+        <tbody></tbody>
+      </table>
+      <div class="coupon">
+        <label for="coupon">Coupon</label>
+        <input id="coupon" data-testid="coupon-input" placeholder="SAVE10">
+        <button data-testid="apply-coupon">Apply</button>
+        <span id="coupon-msg" data-testid="coupon-message"></span>
+      </div>
+      <p>Discount: <span data-testid="discount">$0.00</span></p>
+      <p class="total">Total: <span data-testid="cart-total">$0.00</span></p>
+    </section>
+    <section>
+      <h2>Checkout</h2>
+      <form id="checkout" data-testid="checkout-form" novalidate>
+        <label for="email">Email</label>
+        <input id="email" data-testid="email-input" type="text">
+        <button type="submit" data-testid="place-order">Place order</button>
+        <p id="form-msg" data-testid="form-message" role="status"></p>
+      </form>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
