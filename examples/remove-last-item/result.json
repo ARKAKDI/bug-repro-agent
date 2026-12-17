@@ -1,0 +1,21 @@
+{
+  "ticket": "remove-last-item",
+  "status": "reproduced",
+  "reproduced_runs": 3,
+  "runs": 3,
+  "severity": "High (uncaught JavaScript error)",
+  "failed_checks": [
+    {
+      "check": "`cart-empty` is visible",
+      "actual": "not visible"
+    },
+    {
+      "check": "`cart-total` shows `$0.00`",
+      "actual": "$9.00"
+    },
+    {
+      "check": "No JavaScript errors on the page",
+      "actual": "Cannot read properties of undefined (reading 'id')"
+    }
+  ]
+}

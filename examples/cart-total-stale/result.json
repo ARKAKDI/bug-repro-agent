@@ -1,0 +1,13 @@
+{
+  "ticket": "cart-total-stale",
+  "status": "reproduced",
+  "reproduced_runs": 3,
+  "runs": 3,
+  "severity": "High (wrong amount or blocked checkout)",
+  "failed_checks": [
+    {
+      "check": "`cart-total` shows `$36.00`",
+      "actual": "$12.00"
+    }
+  ]
+}
