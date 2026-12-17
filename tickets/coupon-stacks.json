@@ -1,0 +1,42 @@
+{
+  "id": "coupon-stacks",
+  "title": "SAVE10 coupon stacks when Apply is clicked twice",
+  "area": "coupon",
+  "reported_by": "chat #4190",
+  "labels": [
+    "coupon",
+    "pricing"
+  ],
+  "description": "I pressed apply twice by accident and now I get 20% off? Not complaining, just saying.",
+  "steps": [
+    {
+      "action": "click",
+      "selector": "[data-testid=\"add-lamp\"]"
+    },
+    {
+      "action": "fill",
+      "selector": "[data-testid=\"coupon-input\"]",
+      "value": "SAVE10"
+    },
+    {
+      "action": "click",
+      "selector": "[data-testid=\"apply-coupon\"]"
+    },
+    {
+      "action": "click",
+      "selector": "[data-testid=\"apply-coupon\"]"
+    }
+  ],
+  "checks": [
+    {
+      "type": "text",
+      "selector": "[data-testid=\"discount\"]",
+      "equals": "$2.45"
+    },
+    {
+      "type": "text",
+      "selector": "[data-testid=\"cart-total\"]",
+      "equals": "$22.05"
+    }
+  ]
+}

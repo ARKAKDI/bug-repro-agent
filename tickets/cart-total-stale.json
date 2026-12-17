@@ -1,0 +1,39 @@
+{
+  "id": "cart-total-stale",
+  "title": "Cart total does not update after changing quantity",
+  "area": "cart",
+  "reported_by": "chat #4182",
+  "labels": [
+    "cart",
+    "pricing"
+  ],
+  "description": "I changed the mug to 3 but the total still says $12. Is it going to charge me for one or three?",
+  "steps": [
+    {
+      "action": "click",
+      "selector": "[data-testid=\"add-mug\"]"
+    },
+    {
+      "action": "fill",
+      "selector": "[data-testid=\"qty-mug\"]",
+      "value": "3"
+    },
+    {
+      "action": "press",
+      "selector": "[data-testid=\"qty-mug\"]",
+      "value": "Tab"
+    }
+  ],
+  "checks": [
+    {
+      "type": "text",
+      "selector": "[data-testid=\"line-total-mug\"]",
+      "equals": "$36.00"
+    },
+    {
+      "type": "text",
+      "selector": "[data-testid=\"cart-total\"]",
+      "equals": "$36.00"
+    }
+  ]
+}

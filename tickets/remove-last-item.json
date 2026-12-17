@@ -1,0 +1,35 @@
+{
+  "id": "remove-last-item",
+  "title": "Removing the last cart item throws and leaves the cart stuck",
+  "area": "cart",
+  "reported_by": "chat #4201",
+  "labels": [
+    "cart",
+    "js-error"
+  ],
+  "description": "I removed the socks and nothing happened, the total still shows $9.",
+  "steps": [
+    {
+      "action": "click",
+      "selector": "[data-testid=\"add-socks\"]"
+    },
+    {
+      "action": "click",
+      "selector": "[data-testid=\"remove-socks\"]"
+    }
+  ],
+  "checks": [
+    {
+      "type": "visible",
+      "selector": "[data-testid=\"cart-empty\"]"
+    },
+    {
+      "type": "text",
+      "selector": "[data-testid=\"cart-total\"]",
+      "equals": "$0.00"
+    },
+    {
+      "type": "no_page_errors"
+    }
+  ]
+}

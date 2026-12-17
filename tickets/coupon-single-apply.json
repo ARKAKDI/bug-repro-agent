@@ -1,0 +1,37 @@
+{
+  "id": "coupon-single-apply",
+  "title": "SAVE10 gives 10% off (control case)",
+  "area": "coupon",
+  "reported_by": "chat #4222",
+  "labels": [
+    "coupon"
+  ],
+  "description": "Does SAVE10 work on the lamp? I think it didn't apply.",
+  "steps": [
+    {
+      "action": "click",
+      "selector": "[data-testid=\"add-lamp\"]"
+    },
+    {
+      "action": "fill",
+      "selector": "[data-testid=\"coupon-input\"]",
+      "value": "SAVE10"
+    },
+    {
+      "action": "click",
+      "selector": "[data-testid=\"apply-coupon\"]"
+    }
+  ],
+  "checks": [
+    {
+      "type": "text",
+      "selector": "[data-testid=\"discount\"]",
+      "equals": "$2.45"
+    },
+    {
+      "type": "text",
+      "selector": "[data-testid=\"cart-total\"]",
+      "equals": "$22.05"
+    }
+  ]
+}

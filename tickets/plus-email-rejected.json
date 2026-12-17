@@ -1,0 +1,33 @@
+{
+  "id": "plus-email-rejected",
+  "title": "Checkout rejects valid email addresses that contain +",
+  "area": "checkout",
+  "reported_by": "chat #4215",
+  "labels": [
+    "checkout",
+    "validation"
+  ],
+  "description": "It says my email is invalid but I use anna+shop@example.com everywhere.",
+  "steps": [
+    {
+      "action": "click",
+      "selector": "[data-testid=\"add-mug\"]"
+    },
+    {
+      "action": "fill",
+      "selector": "[data-testid=\"email-input\"]",
+      "value": "anna+shop@example.com"
+    },
+    {
+      "action": "click",
+      "selector": "[data-testid=\"place-order\"]"
+    }
+  ],
+  "checks": [
+    {
+      "type": "text",
+      "selector": "[data-testid=\"form-message\"]",
+      "contains": "Order placed"
+    }
+  ]
+}
